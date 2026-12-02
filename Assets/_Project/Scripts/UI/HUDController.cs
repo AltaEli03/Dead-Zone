@@ -13,7 +13,6 @@ namespace DeadZone.UI
         [SerializeField] PlayerShooter shooter;
         [SerializeField] PlayerThrower thrower;
         [SerializeField] PlayerPowerUps powerUps;
-        [SerializeField] ZombieSpawner spawner;
         [SerializeField] LevelController levelController;
         [SerializeField] Image healthFill;
         [SerializeField] TMP_Text healthText;
@@ -28,7 +27,7 @@ namespace DeadZone.UI
 
         void Update()
         {
-            if (playerHealth == null || spawner == null) return;
+            if (playerHealth == null) return;
 
             float max = playerHealth.MaxHealth;
             float current = Mathf.Clamp(playerHealth.CurrentHealth, 0f, max);
@@ -65,11 +64,6 @@ namespace DeadZone.UI
             {
                 centerMessage.text = levelController.StatusMessage;
                 centerMessage.color = new Color(0.95f, 0.85f, 0.35f);
-            }
-            else if (levelController == null && spawner.WaveCleared)
-            {
-                centerMessage.text = "¡ZONA DESPEJADA!\nPulsa R o Start para reiniciar";
-                centerMessage.color = new Color(0.5f, 0.95f, 0.4f);
             }
             else if (playerHealth.IsDead)
             {

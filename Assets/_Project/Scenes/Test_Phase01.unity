@@ -640,14 +640,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Enemies.ZombieSpawner
   zombiePrefab: {fileID: 690123493155350476, guid: 6db9ed91daa67304d9a5b58d43e3c561, type: 3}
   zombieData: {fileID: 11400000, guid: 575e4a24bd089884e98b8082cadfd68e, type: 2}
-  waveData: {fileID: 11400000, guid: 6f27ad71b2a0be94f82e637f80f0cc7c, type: 2}
-  spawnPoints:
-  - {fileID: 951940153}
-  - {fileID: 431277717}
-  - {fileID: 829544792}
-  - {fileID: 854032587}
-  - {fileID: 27525508}
-  spawnOnStart: 1
+  flankDistance: 9
+  continuousInterval: 4
+  continuousMaxAlive: 3
+  continuousStartX: 12
+  variants: []
 --- !u!4 &156667611
 Transform:
   m_ObjectHideFlags: 0
@@ -2580,7 +2577,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Core.GameManager
   playerHealth: {fileID: 416160528}
-  spawner: {fileID: 156667610}
   levelController: {fileID: 0}
 --- !u!4 &919753271
 Transform:
@@ -4094,7 +4090,6 @@ MonoBehaviour:
   shooter: {fileID: 1081086418}
   thrower: {fileID: 416160530}
   powerUps: {fileID: 416160529}
-  spawner: {fileID: 156667610}
   levelController: {fileID: 0}
   healthFill: {fileID: 730137116}
   healthText: {fileID: 1400635805}

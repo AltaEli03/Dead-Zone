@@ -12,7 +12,6 @@ namespace DeadZone.Core
     public sealed class GameManager : MonoBehaviour
     {
         [SerializeField] PlayerHealth playerHealth;
-        [SerializeField] ZombieSpawner spawner;
         [SerializeField] LevelController levelController;
 
         PauseMenuUI pauseMenu;
@@ -61,9 +60,7 @@ namespace DeadZone.Core
 
             if (playerHealth.IsGameOver && pauseMenu != null) pauseMenu.ShowDefeat();
 
-            bool won = levelController != null
-                ? levelController.LevelComplete
-                : spawner != null && spawner.WaveCleared;
+            bool won = levelController != null && levelController.LevelComplete;
 
             if (!playerHealth.IsGameOver && !won) return;
 

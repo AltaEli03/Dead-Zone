@@ -20,14 +20,17 @@ namespace DeadZone.Player
         PlayerHealth health;
         PlayerInputReader input;
         PlayerAbilities abilities;
+        PlayerAim aim;
         Rigidbody2D rb;
         float moveSpeed = 6.5f;
         float abilityUntil;
         float doubleJumpUntil;
 
         Sprite[] rise, top, fall;
+        Sprite[][] aimClips;
         Sprite[] clip;
         bool clipLoops;
+        bool showingAimPose;
         float clipFps;
         float clipTime;
         float lastHealth;
@@ -64,8 +67,15 @@ namespace DeadZone.Player
             rise = Single(set.jumpRise);
             top = Single(set.jumpTop);
             fall = Single(set.jumpFall);
-            PlayerAim aim = GetComponent<PlayerAim>();
+            aim = GetComponent<PlayerAim>();
             if (aim != null) aim.SetShoulders(set.standingShoulderY, set.crouchShoulderY);
+            aimClips = null;
+            if (set.aim != null && set.aim.Length > 0)
+            {
+                aimClips = new Sprite[set.aim.Length][];
+                for (int i = 0; i < set.aim.Length; i++)
+                    if (set.aim[i] != null) aimClips[i] = new[] { set.aim[i] };
+            }
         }
 
         void OnDestroy()
@@ -125,11 +135,18 @@ namespace DeadZone.Player
         {
             bool grounded = motor == null || motor.IsGrounded || motor.IsOnLadder;
             Vector2 velocity = rb != null ? rb.linearVelocity : Vector2.zero;
+            showingAimPose = false;
 
             if (dead && Has(set.death)) Play(set.death, set.onceFps, false);
             else if (Time.time < hurtUntil) Play(set.hurt, set.onceFps, false);
             else if (Time.time < abilityUntil) Play(set.ability, set.abilityFps, false);
             else if (Time.time < doubleJumpUntil && !grounded) Play(set.doubleJump, set.onceFps, false);
+            else if (motor != null && motor.IsSliding && Has(set.slide)) Play(set.slide, set.slideFps, false);
+            else if (CanShowAimPose())
+            {
+                Play(aimClips[aim.AimDirectionIndex], 1f, false);
+                showingAimPose = true;
+            }
             else if (motor != null && motor.IsCrouching && Has(set.crouch)) Play(set.crouch, set.onceFps, false);
             else if (!grounded && velocity.y > JumpTopSpeed && rise != null) Play(rise, 1f, true);
             else if (!grounded && velocity.y < -JumpTopSpeed && fall != null) Play(fall, 1f, true);
@@ -137,6 +154,16 @@ namespace DeadZone.Player
             else if (Mathf.Abs(velocity.x) > moveSpeed * RunThreshold && Has(set.run)) Play(set.run, set.runFps, true);
             else if (Mathf.Abs(velocity.x) > MoveThreshold && Has(set.walk)) Play(set.walk, set.walkFps, true);
             else if (Has(set.idle)) Play(set.idle, set.idleFps, true);
+        }
+
+        bool CanShowAimPose()
+        {
+            if (aimClips == null || aim == null || motor == null || input == null) return false;
+            if (!motor.IsGrounded || motor.IsCrouching || motor.IsSliding || motor.IsOnLadder) return false;
+            if (!input.FireHeld && Mathf.Abs(input.Move.y) <= 0.5f) return false;
+
+            int index = aim.AimDirectionIndex;
+            return index >= 0 && index < aimClips.Length && aimClips[index] != null;
         }
 
         void Play(Sprite[] next, float fps, bool loops)
@@ -154,6 +181,16 @@ namespace DeadZone.Player
             if (Time.time < abilityUntil)
             {
                 weaponArm.enabled = false; // the ability frames draw the whole pose
+                return;
+            }
+            if (showingAimPose)
+            {
+                weaponArm.enabled = false; // the aim pose draws the gun too
+                return;
+            }
+            if (motor != null && motor.IsSliding && Has(set.slide))
+            {
+                weaponArm.enabled = false; // the slide frames draw the gun too
                 return;
             }
             if (!set.hideWeaponArmWhenNotShooting)

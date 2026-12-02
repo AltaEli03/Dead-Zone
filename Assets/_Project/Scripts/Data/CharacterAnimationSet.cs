@@ -22,10 +22,17 @@ namespace DeadZone.Data
         [Header("Play once")]
         [Tooltip("Played when crouching starts; the last frame is held while crouched.")]
         public Sprite[] crouch;
+        [Tooltip("Played while the crouch+jump slide lasts; the last frame is held if the clip runs out.")]
+        public Sprite[] slide;
+        public float slideFps = 18f;
         public Sprite[] hurt;
         [Tooltip("The last frame is held until the player respawns.")]
         public Sprite[] death;
         public float onceFps = 12f;
+
+        [Header("Aiming (optional)")]
+        [Tooltip("One sprite per AimDirections index: right, up-right, up, up-left, left, down-left, down, down-right. Left entries can reuse the right-facing art: the body flip mirrors them.")]
+        public Sprite[] aim;
 
         [Header("Abilities (optional)")]
         [Tooltip("Played once when the character's ability fires: shield charge, knife or heal.")]

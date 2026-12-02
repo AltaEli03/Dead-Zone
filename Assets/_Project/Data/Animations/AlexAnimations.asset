@@ -41,6 +41,20 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 08b87e07e245b8e72501e15f5bde1aa4, type: 3}
   - {fileID: 21300000, guid: fffa7a91a5408a3c9a4e13ebecf976f8, type: 3}
   - {fileID: 21300000, guid: 5889fbcddb893a9bcbe609dc5e105394, type: 3}
+  slide:
+  - {fileID: 21300000, guid: 262305e22ba34dd8a5bc83a76855dfcb, type: 3}
+  - {fileID: 21300000, guid: f1e7c739f0274f7d96993273dd44b95a, type: 3}
+  - {fileID: 21300000, guid: 80eee7c66c9147a982f50db7f0d526c0, type: 3}
+  slideFps: 18
+  aim:
+  - {fileID: 21300000, guid: 061e9bac1e6b4818abcf6354e22335ba, type: 3}
+  - {fileID: 21300000, guid: b9c887ce1ae043eab3b00f3c2c2bedf9, type: 3}
+  - {fileID: 21300000, guid: ac69dd70701a4109a6d244e40526d604, type: 3}
+  - {fileID: 21300000, guid: b9c887ce1ae043eab3b00f3c2c2bedf9, type: 3}
+  - {fileID: 21300000, guid: 061e9bac1e6b4818abcf6354e22335ba, type: 3}
+  - {fileID: 21300000, guid: 7962beb1f1414b5eba9ee2a8d9037396, type: 3}
+  - {fileID: 21300000, guid: 6c72ace5eefa44eeb290df9bc50fc10c, type: 3}
+  - {fileID: 21300000, guid: 7962beb1f1414b5eba9ee2a8d9037396, type: 3}
   hurt:
   - {fileID: 21300000, guid: 7af180ea160ca3cd66c813b648d8b6e0, type: 3}
   - {fileID: 21300000, guid: 8a31b14f2c9fa0ef7764b08c5d5ac5cf, type: 3}

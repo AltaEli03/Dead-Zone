@@ -7,18 +7,18 @@ namespace DeadZone.Level
     public sealed class CoreBoss : MonoBehaviour, IDamageable
     {
         [SerializeField] float maxHealth = 1000f;
-        [SerializeField] ZombieSpawner waveSpawner;
         [SerializeField] LevelController levelController;
         [SerializeField] SpriteRenderer visual;
         [SerializeField] float openDuration = 5f;
+        [SerializeField] float closedDuration = 6f;
         [SerializeField] float activationRange = 14f;
         [SerializeField] Color closedColor = new Color(0.25f, 0.55f, 0.3f);
         [SerializeField] Color openColor = new Color(0.6f, 1f, 0.45f);
 
         float currentHealth;
         float closeTime;
+        float nextOpenTime;
         bool open;
-        bool waveActive;
         bool started;
         bool dead;
         Transform target;
@@ -44,23 +44,22 @@ namespace DeadZone.Level
                 if (target != null && Vector2.Distance(target.position, transform.position) <= activationRange)
                 {
                     started = true;
-                    StartNextWave();
+                    nextOpenTime = Time.time + closedDuration;
+                    if (levelController != null) levelController.ShowStatus("NÚCLEO PROTEGIDO");
                 }
                 return;
             }
 
-            if (waveActive && waveSpawner != null && waveSpawner.WaveCleared)
+            if (open)
             {
-                waveActive = false;
-                Open();
-            }
-
-            if (open && Time.time >= closeTime)
-            {
+                if (Time.time < closeTime) return;
                 open = false;
                 if (visual != null) visual.color = closedColor;
-                StartNextWave();
+                nextOpenTime = Time.time + closedDuration;
+                return;
             }
+
+            if (Time.time >= nextOpenTime) Open();
         }
 
         void FindTarget()
@@ -68,15 +67,6 @@ namespace DeadZone.Level
             if (target != null) return;
             GameObject player = GameObject.FindWithTag("Player");
             if (player != null) target = player.transform;
-        }
-
-        void StartNextWave()
-        {
-            if (waveSpawner != null) waveSpawner.SpawnWave();
-            waveActive = true;
-            open = false;
-            if (visual != null) visual.color = closedColor;
-            if (levelController != null) levelController.ShowStatus("NÚCLEO PROTEGIDO");
         }
 
         void Open()

@@ -15,6 +15,7 @@ namespace DeadZone.Player
         [SerializeField] float crouchShoulderY = 0.52f;
 
         public float Facing { get; private set; } = 1f;
+        public int AimDirectionIndex { get; private set; }
 
         PlayerMotor motor;
 
@@ -52,6 +53,7 @@ namespace DeadZone.Player
             }
 
             Vector2 snapped = AimDirections.Snap(raw);
+            AimDirectionIndex = AimDirections.ToIndex(snapped);
             float angle = Mathf.Atan2(snapped.y, snapped.x) * Mathf.Rad2Deg;
             weaponPivot.localRotation = Quaternion.Euler(0f, 0f, angle);
 

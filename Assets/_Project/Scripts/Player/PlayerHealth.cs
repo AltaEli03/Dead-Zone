@@ -11,8 +11,11 @@ namespace DeadZone.Player
         [SerializeField] PlayerMotor motor;
         [SerializeField] PlayerAim aim;
         [SerializeField] PlayerShooter shooter;
+        [SerializeField] bool passThroughEnemies;
 
         SpriteRenderer[] renderers;
+        Color[] baseColors;
+        Coroutine flickerRoutine;
         float invulnerableUntil;
         bool isDead;
         bool isGameOver;
@@ -30,13 +33,20 @@ namespace DeadZone.Player
             CurrentHealth = config.maxHealth;
             Lives = config.lives;
             renderers = GetComponentsInChildren<SpriteRenderer>(true);
+            baseColors = new Color[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++) baseColors[i] = renderers[i].color;
             enemyLayer = LayerMask.NameToLayer("Enemy");
-            if (enemyLayer >= 0) Physics2D.IgnoreLayerCollision(gameObject.layer, enemyLayer, false);
+            if (enemyLayer >= 0) Physics2D.IgnoreLayerCollision(gameObject.layer, enemyLayer, passThroughEnemies);
+        }
+
+        void OnDisable()
+        {
+            StopFlicker();
         }
 
         void Update()
         {
-            if (enemyLayer < 0) return;
+            if (passThroughEnemies || enemyLayer < 0) return;
 
             bool invulnerable = isDead || Time.time < invulnerableUntil || (motor != null && motor.IsDodging);
             if (invulnerable == enemyCollisionIgnored) return;
@@ -86,6 +96,7 @@ namespace DeadZone.Player
 
             CurrentHealth = Mathf.Max(0f, CurrentHealth - damage);
             invulnerableUntil = Time.time + config.invulnerabilityTime;
+            StartFlicker(config.invulnerabilityTime);
             AudioManager.PlaySfx(AudioManager.Sfx.Hurt);
 
             if (knockback.sqrMagnitude > 0.01f && motor != null) motor.ApplyKnockback(knockback);
@@ -97,6 +108,7 @@ namespace DeadZone.Player
             isDead = true;
             CurrentHealth = 0f;
             Lives--;
+            StopFlicker();
             SetPlayerEnabled(false);
 
             // with a death animation the body stays on screen; otherwise the player just disappears
@@ -140,7 +152,51 @@ namespace DeadZone.Player
 
         void SetVisualsVisible(bool visible)
         {
+            SetVisualAlpha(1f);
             foreach (SpriteRenderer renderer in renderers) renderer.enabled = visible;
+        }
+
+        void StartFlicker(float duration)
+        {
+            StopFlicker();
+            if (duration > 0f) flickerRoutine = StartCoroutine(FlickerRoutine(duration));
+        }
+
+        IEnumerator FlickerRoutine(float duration)
+        {
+            float end = Time.time + duration;
+            bool visible = true;
+            while (Time.time < end)
+            {
+                visible = !visible;
+                SetVisualAlpha(visible ? 1f : 0.25f);
+                yield return new WaitForSeconds(0.06f);
+            }
+
+            SetVisualAlpha(1f);
+            flickerRoutine = null;
+        }
+
+        void StopFlicker()
+        {
+            if (flickerRoutine != null)
+            {
+                StopCoroutine(flickerRoutine);
+                flickerRoutine = null;
+            }
+            SetVisualAlpha(1f);
+        }
+
+        void SetVisualAlpha(float alpha)
+        {
+            if (renderers == null || baseColors == null) return;
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] == null) continue;
+                Color color = baseColors[i];
+                color.a *= alpha;
+                renderers[i].color = color;
+            }
         }
     }
 }

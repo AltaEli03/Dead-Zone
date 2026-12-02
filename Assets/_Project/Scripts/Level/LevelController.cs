@@ -14,7 +14,6 @@ namespace DeadZone.Level
             "K secundaria · Q cambiar · E habilidad · W/S escaleras";
 
         [SerializeField] PlayerHealth playerHealth;
-        [SerializeField] ZombieSpawner finalWave;
         [SerializeField] Transform tutorialEnd;
         [SerializeField] float tutorialDuration = 15f;
 
@@ -23,14 +22,11 @@ namespace DeadZone.Level
         [SerializeField] string objectiveText = "Llega al punto de evacuación";
         [SerializeField] string objectiveCompleteText = "Llega a la salida";
         [SerializeField] bool requiresShotgun = true;
-        [SerializeField] bool requiresFinalWave = true;
         [SerializeField] bool requiresObjective;
         [SerializeField] CoreBoss coreBoss;
         [SerializeField] string nextSceneName;
         [SerializeField] float nextSceneDelay = 2.5f;
 
-        bool finalWaveStarted;
-        bool finalWaveCleared;
         float tutorialTimer;
         float statusTimer;
 
@@ -53,12 +49,6 @@ namespace DeadZone.Level
         void Update()
         {
             if (!LevelComplete && coreBoss != null && coreBoss.IsDead) CompleteLevel();
-
-            if (finalWaveStarted && !finalWaveCleared && finalWave != null && finalWave.WaveCleared)
-            {
-                finalWaveCleared = true;
-                SetStatus("¡Oleada eliminada!");
-            }
 
             if (ShowTutorial)
             {
@@ -100,15 +90,6 @@ namespace DeadZone.Level
             SetStatus(message);
         }
 
-        public void StartFinalWave()
-        {
-            if (finalWaveStarted || LevelComplete) return;
-
-            finalWaveStarted = true;
-            if (finalWave != null) finalWave.SpawnWave();
-            SetStatus("¡Oleada final!");
-        }
-
         public void NotifyCoreDestroyed()
         {
             CompleteLevel();
@@ -121,12 +102,6 @@ namespace DeadZone.Level
             if (requiresShotgun && !HasShotgun)
             {
                 SetStatus("Necesitas la escopeta");
-                return;
-            }
-
-            if (requiresFinalWave && !finalWaveCleared)
-            {
-                SetStatus("Elimina la oleada final");
                 return;
             }
 
@@ -180,19 +155,7 @@ namespace DeadZone.Level
 
             if (requiresShotgun && !HasShotgun)
             {
-                ObjectiveText = finalWaveCleared ? "Recoge la escopeta en la evacuación" : objectiveText;
-                return;
-            }
-
-            if (requiresFinalWave && !finalWaveStarted)
-            {
                 ObjectiveText = objectiveText;
-                return;
-            }
-
-            if (requiresFinalWave && finalWaveStarted && !finalWaveCleared)
-            {
-                ObjectiveText = "Elimina la oleada final";
                 return;
             }
 

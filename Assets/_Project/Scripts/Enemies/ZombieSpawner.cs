@@ -8,51 +8,117 @@ namespace DeadZone.Enemies
     {
         [SerializeField] EnemyHealth zombiePrefab;
         [SerializeField] EnemyData zombieData;
-        [SerializeField] WaveData waveData;
-        [SerializeField] Transform[] spawnPoints;
-        [SerializeField] bool spawnOnStart = true;
+        [SerializeField] float flankDistance = 9f;
+        [SerializeField] float continuousInterval = 4f;
+        [SerializeField] int continuousMaxAlive = 3;
+        [Tooltip("Continuous spawns start once the player passes this x, so the tutorial stays calm.")]
+        [SerializeField] float continuousStartX = 12f;
+        [Tooltip("Zombie types this level cycles through, in order. Empty falls back to the single prefab.")]
+        [SerializeField] EnemyHealth[] variants;
+
+        const float MinSpawnX = 2f;
+        const float MaxSpawnX = 290f;
 
         ObjectPool<EnemyHealth> pool;
-        int aliveCount;
-
-        public int AliveCount => aliveCount;
-        public bool WaveCleared { get; private set; }
-        int WaveSize => waveData != null ? waveData.zombieCount : 0;
+        ObjectPool<EnemyHealth>[] variantPools;
+        EnemyData[] variantData;
+        System.Collections.Generic.Dictionary<EnemyHealth, ObjectPool<EnemyHealth>> owners;
+        int continuousAlive;
+        int continuousIndex;
+        float nextContinuousTime;
 
         void Awake()
         {
-            pool = new ObjectPool<EnemyHealth>(CreateZombie, OnGet, OnRelease, DestroyZombie, true, WaveSize, WaveSize);
+            int capacity = Mathf.Max(4, continuousMaxAlive + 2);
+            pool = new ObjectPool<EnemyHealth>(CreateZombie, OnGet, OnRelease, DestroyZombie, true, capacity, capacity);
+            owners = new System.Collections.Generic.Dictionary<EnemyHealth, ObjectPool<EnemyHealth>>();
+
+            int count = variants != null ? variants.Length : 0;
+            variantPools = new ObjectPool<EnemyHealth>[count];
+            variantData = new EnemyData[count];
+            for (int i = 0; i < count; i++)
+            {
+                EnemyHealth prefab = variants[i];
+                if (prefab == null) continue;
+                variantData[i] = prefab.Data;
+                variantPools[i] = new ObjectPool<EnemyHealth>(() => CreateZombie(prefab), OnGet, OnRelease, DestroyZombie, true, capacity, capacity);
+            }
         }
 
         void Start()
         {
-            if (spawnOnStart) SpawnWave();
+            nextContinuousTime = Time.time + continuousInterval;
         }
 
-        public void SpawnWave()
+        void Update()
         {
-            WaveCleared = false;
-            aliveCount = WaveSize;
+            if (Time.time < nextContinuousTime) return;
+            nextContinuousTime = Time.time + continuousInterval;
 
-            for (int i = 0; i < WaveSize; i++)
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player == null || player.transform.position.x < continuousStartX) return;
+            if (continuousAlive >= continuousMaxAlive) return;
+
+            int index = continuousIndex++;
+            SpawnOne(index, FlankPosition(index));
+            continuousAlive++;
+        }
+
+        void SpawnOne(int variantIndex, Vector3 position)
+        {
+            EnemyHealth zombie = null;
+            EnemyData data = zombieData;
+
+            if (variantPools != null && variantPools.Length > 0)
             {
-                EnemyHealth zombie = pool.Get();
-                Transform point = spawnPoints.Length > 0 ? spawnPoints[i % spawnPoints.Length] : transform;
-                zombie.transform.position = point.position;
-                zombie.Initialize(zombieData, this);
+                int index = variantIndex % variantPools.Length;
+                if (variantPools[index] != null)
+                {
+                    zombie = variantPools[index].Get();
+                    if (variantData[index] != null) data = variantData[index];
+                    owners[zombie] = variantPools[index];
+                }
             }
+
+            if (zombie == null)
+            {
+                zombie = pool.Get();
+                owners[zombie] = pool;
+            }
+
+            zombie.transform.position = position;
+            zombie.Initialize(data, this);
+        }
+
+        Vector3 FlankPosition(int index)
+        {
+            GameObject player = GameObject.FindWithTag("Player");
+            float center = player != null ? player.transform.position.x : transform.position.x;
+            float side = index % 2 == 0 ? 1f : -1f;
+            return new Vector3(Mathf.Clamp(center + side * flankDistance, MinSpawnX, MaxSpawnX), 0.2f, 0f);
         }
 
         public void OnZombieDied(EnemyHealth zombie)
         {
-            aliveCount = Mathf.Max(0, aliveCount - 1);
-            pool.Release(zombie);
-            if (aliveCount == 0) WaveCleared = true;
+            continuousAlive = Mathf.Max(0, continuousAlive - 1);
+
+            ObjectPool<EnemyHealth> source;
+            if (owners != null && owners.TryGetValue(zombie, out source))
+            {
+                owners.Remove(zombie);
+                source.Release(zombie);
+            }
+            else pool.Release(zombie);
         }
 
         EnemyHealth CreateZombie()
         {
-            EnemyHealth zombie = Instantiate(zombiePrefab);
+            return CreateZombie(zombiePrefab);
+        }
+
+        EnemyHealth CreateZombie(EnemyHealth prefab)
+        {
+            EnemyHealth zombie = Instantiate(prefab);
             zombie.gameObject.SetActive(false);
             return zombie;
         }
