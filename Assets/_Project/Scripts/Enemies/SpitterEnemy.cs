@@ -50,6 +50,7 @@ namespace DeadZone.Enemies
             }
 
             Fire(data);
+            RaiseSpecial();
         }
 
         void Fire(EnemyData data)
@@ -58,17 +59,7 @@ namespace DeadZone.Enemies
                 ? (Vector2)firePoint.position
                 : (Vector2)transform.position + Vector2.up * 0.6f;
             Vector2 destination = (Vector2)target.position + Vector2.up * 0.4f;
-            Vector2 delta = destination - origin;
-
-            float gravity = Mathf.Abs(Physics2D.gravity.y) * data.projectileGravity;
-            float time = Mathf.Clamp(Mathf.Abs(delta.x) / Mathf.Max(data.projectileSpeed, 0.1f), 0.45f, 1.2f);
-            Vector2 velocity = new Vector2(
-                delta.x / time,
-                (delta.y + 0.5f * gravity * time * time) / time);
-
-            EnemyAcidProjectile projectile = Instantiate(projectilePrefab, origin, Quaternion.identity);
-            projectile.Initialize(velocity, data.projectileGravity, data.attackDamage, poolPrefab,
-                data.acidDuration, data.acidDamage, data.acidRadius);
+            EnemyAcidProjectile.Launch(projectilePrefab, poolPrefab, origin, destination, data);
         }
     }
 }

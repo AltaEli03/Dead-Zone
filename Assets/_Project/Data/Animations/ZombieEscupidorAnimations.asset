@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea90e05da2878b385466a9063feadc5, type: 3}
+  m_Name: ZombieEscupidorAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyAnimationSet
+  idle: []
+  idleFps: 4
+  walk:
+  - {fileID: 21300000, guid: 256f5b47152064907e4513556df74176, type: 3}
+  - {fileID: 21300000, guid: 6982e00e900ff8b0e75ebd69c75dbdbc, type: 3}
+  - {fileID: 21300000, guid: 44728ead3f8aadfb69fe3c934b8f25fa, type: 3}
+  - {fileID: 21300000, guid: 4698cb27db107da490b8dd447fc15883, type: 3}
+  - {fileID: 21300000, guid: edeb2866fc31ff794996c588c6d14096, type: 3}
+  - {fileID: 21300000, guid: 892af77d8c700b3ce003954943747ac3, type: 3}
+  - {fileID: 21300000, guid: 4b35a51f12426bc0faa3bdfe058e2e98, type: 3}
+  - {fileID: 21300000, guid: 72fc9d7ca567384b64bb85e863ceec6d, type: 3}
+  walkFps: 8
+  attack: []
+  attackFps: 10
+  special:
+  - {fileID: 21300000, guid: b55cd0836723f07a4b5082a0b6b33d8b, type: 3}
+  - {fileID: 21300000, guid: e4ca8f938910ce971c8ab8c0502bdf03, type: 3}
+  - {fileID: 21300000, guid: 077862944f2dd756665478a32eb5a5e8, type: 3}
+  specialFps: 10
+  hurt:
+  - {fileID: 21300000, guid: 4c9dabfd290ee99fd8ff750b0284a596, type: 3}
+  - {fileID: 21300000, guid: 766e871a6f344a9fad143f0f53265987, type: 3}
+  death:
+  - {fileID: 21300000, guid: faf9afbc274f0c5b3ca3edfde86da779, type: 3}
+  onceFps: 10
+  corpseTime: 1

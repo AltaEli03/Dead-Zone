@@ -21,11 +21,24 @@ namespace DeadZone.Enemies
         protected EnemyData Data => health != null ? health.Data : null;
         protected bool TargetVisible => playerVisibility == null || !playerVisibility.IsHidden;
 
+        // For EnemySpriteAnimator: a melee hit landed / the type's own move started.
+        public event System.Action Attacked;
+        public event System.Action SpecialUsed;
+
         protected virtual void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             health = GetComponent<EnemyHealth>();
             defaultGravityScale = body.gravityScale;
+
+            EnemySpriteAnimator animator = GetComponent<EnemySpriteAnimator>();
+            if (animator == null) animator = gameObject.AddComponent<EnemySpriteAnimator>();
+            animator.Bind(visual, this);
+        }
+
+        protected void RaiseSpecial()
+        {
+            SpecialUsed?.Invoke();
         }
 
         protected virtual void OnEnable()
@@ -114,6 +127,7 @@ namespace DeadZone.Enemies
             Vector2 knockback = new Vector2(knockDirection.x * data.knockbackForce, data.knockbackUp);
             targetHealth.TakeDamage(data.attackDamage, knockback);
             nextAttackTime = Time.time + data.attackCooldown;
+            Attacked?.Invoke();
         }
 
         protected void Idle()

@@ -2,17 +2,14 @@ using UnityEngine;
 
 namespace DeadZone.Data
 {
+    // The numbers stay fixed: the EnemyData assets store the kind as a number.
     public enum EnemyKind
     {
-        Common,
-        Runner,
-        Climber,
-        Spitter,
-        Screamer,
-        Armored,
-        Nester,
-        Mutant,
-        Offspring
+        Common = 0,
+        Runner = 1,
+        Spitter = 3,
+        Armored = 5,
+        Mutant = 7
     }
 
     [CreateAssetMenu(fileName = "EnemyData", menuName = "Dead Zone/Enemy Data")]
@@ -20,6 +17,9 @@ namespace DeadZone.Data
     {
         public string label = "Zombi común";
         public EnemyKind kind = EnemyKind.Common;
+
+        [Tooltip("Optional body animations. Empty = the prefab's single sprite.")]
+        public EnemyAnimationSet animations;
 
         [Header("Combat")]
         public float maxHealth = 30f;
@@ -35,11 +35,10 @@ namespace DeadZone.Data
         [Header("Movement")]
         public float ambushRange = 6f;
         public float jumpVelocity = 8f;
-        public float climbSpeed = 3f;
         public float turnDelay = 0.8f;
         public float erraticInterval = 0.6f;
 
-        [Header("Spitter")]
+        [Header("Spitter / Mutant acid")]
         public float preferredRange = 6f;
         public float projectileSpeed = 9f;
         public float projectileGravity = 3f;
@@ -47,18 +46,16 @@ namespace DeadZone.Data
         public float acidDuration = 3f;
         public float acidRadius = 0.9f;
 
-        [Header("Screamer")]
-        public float screamRadius = 9f;
-        public float screamCooldown = 6f;
-        public int summonCount = 2;
-
-        [Header("Nester")]
-        public float regenPerSecond = 6f;
-        public float regenRadius = 3.5f;
-        public int offspringCount = 3;
-
         [Header("Armored / Mutant")]
         public float shieldBlockAngle = 90f;
         public float alertRadius = 6f;
+
+        [Header("Mutant spit")]
+        [Tooltip("Seconds between acid spits.")]
+        public float spitCooldown = 3.5f;
+        [Tooltip("Farthest distance it spits from.")]
+        public float spitRange = 9f;
+        [Tooltip("Wind-up before the acid leaves the mouth (matches the spit animation).")]
+        public float spitWindup = 0.3f;
     }
 }

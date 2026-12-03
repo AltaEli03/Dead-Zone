@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea90e05da2878b385466a9063feadc5, type: 3}
+  m_Name: ZombieMutadoAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyAnimationSet
+  idle:
+  - {fileID: 21300000, guid: 31c6dc355b5711537beb53589dc4f693, type: 3}
+  - {fileID: 21300000, guid: 6fe9f3650570dd42c444d9ff582a2426, type: 3}
+  - {fileID: 21300000, guid: ce0fc5f64d92d7322a387fc2ceba9023, type: 3}
+  - {fileID: 21300000, guid: 915d5272327cdbd5947b367537752024, type: 3}
+  idleFps: 4
+  walk:
+  - {fileID: 21300000, guid: 6f86ef0de58ddf5163e4e7af8dd962e5, type: 3}
+  - {fileID: 21300000, guid: cb23bc9f87a163e35792c38583d49128, type: 3}
+  - {fileID: 21300000, guid: e811fd859bb7209684ec2695e08ce865, type: 3}
+  - {fileID: 21300000, guid: 01282e0c88af49362c991748491f9e41, type: 3}
+  - {fileID: 21300000, guid: 48201c4ebea161f11cf3aa2e9129ed71, type: 3}
+  walkFps: 6
+  attack:
+  - {fileID: 21300000, guid: d1cba3275e0d4c6f1a62446d0b15ad12, type: 3}
+  - {fileID: 21300000, guid: 52db3e97212186a89abf61f8f0c31ce8, type: 3}
+  - {fileID: 21300000, guid: 796da93cf001507b71f757a728e5f9d2, type: 3}
+  attackFps: 10
+  special:
+  - {fileID: 21300000, guid: 0e51c5601748511f868a3c04997a515f, type: 3}
+  - {fileID: 21300000, guid: 63120a8ec508466f8de48cf9a65a07e5, type: 3}
+  - {fileID: 21300000, guid: 93ac3b8853fcf6f5d76dc6d0de9abbff, type: 3}
+  - {fileID: 21300000, guid: 46a60aa364d3576ad36228a6a7c8c802, type: 3}
+  specialFps: 7
+  hurt:
+  - {fileID: 21300000, guid: 1ebf0665f6fcf826ec7f86ea8eb7fcd5, type: 3}
+  - {fileID: 21300000, guid: 9163fbad1118ba129f1d53150b04224e, type: 3}
+  death:
+  - {fileID: 21300000, guid: fb211fbcdf5bba16a3c10152acd4f1e6, type: 3}
+  - {fileID: 21300000, guid: a7c86b2a42a62971285cf7eb9b70b1e4, type: 3}
+  - {fileID: 21300000, guid: f8d3e4695f64f9d26196ac9e3b8b6efb, type: 3}
+  - {fileID: 21300000, guid: 3293c59a97f8d9ee7573188c4fbf29a1, type: 3}
+  onceFps: 8
+  corpseTime: 1.5

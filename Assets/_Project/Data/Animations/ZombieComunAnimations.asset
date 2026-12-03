@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea90e05da2878b385466a9063feadc5, type: 3}
+  m_Name: ZombieComunAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyAnimationSet
+  idle: []
+  idleFps: 4
+  walk:
+  - {fileID: 21300000, guid: a7f1a2539e3a558d0571c8fed6755788, type: 3}
+  - {fileID: 21300000, guid: 5d786546b384eb1e7ad31220081b9c12, type: 3}
+  - {fileID: 21300000, guid: d8d1487f7a20f4ccb076fb44b02a75f5, type: 3}
+  - {fileID: 21300000, guid: abeddb6f26ad4ca4960744d0605fe438, type: 3}
+  - {fileID: 21300000, guid: 28184c49023ebc18bcb60d9514cae26f, type: 3}
+  - {fileID: 21300000, guid: 0f160288010f7abcc6b93126ef2746b8, type: 3}
+  - {fileID: 21300000, guid: a33590c223d056944e146b7a1e8b7d0d, type: 3}
+  - {fileID: 21300000, guid: fbfe0f0ad9b28e8cd1a7b0ade14bfdcd, type: 3}
+  walkFps: 10
+  attack:
+  - {fileID: 21300000, guid: da02ccc7fc83a74ac276bd4f1981505b, type: 3}
+  - {fileID: 21300000, guid: fd7747ca947ed0b95b883f9132f66a2d, type: 3}
+  - {fileID: 21300000, guid: bad59ae2635c4c2712c04ca1e8c5c609, type: 3}
+  - {fileID: 21300000, guid: 29894ce13774fc72cbee0c2b7c7f249d, type: 3}
+  attackFps: 10
+  special: []
+  specialFps: 10
+  hurt:
+  - {fileID: 21300000, guid: 63fa356da7a63d164454171e9e98116d, type: 3}
+  - {fileID: 21300000, guid: e40001c4c8b371753c35b906cab63ae8, type: 3}
+  death:
+  - {fileID: 21300000, guid: 26ec87cdae39c3b88e01b1d36a0df7cc, type: 3}
+  - {fileID: 21300000, guid: b846ca41ebdbb7e982de9f214ccbd1de, type: 3}
+  onceFps: 10
+  corpseTime: 1

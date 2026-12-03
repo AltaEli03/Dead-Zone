@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyData
   label: Corredor
   kind: 1
+  animations: {fileID: 11400000, guid: 30c11287e0f3c4c7c3a6890776ec269b, type: 2}
   maxHealth: 25
   moveSpeed: 4.2
   attackDamage: 8
@@ -25,7 +26,6 @@ MonoBehaviour:
   activationRange: 4
   ambushRange: 7
   jumpVelocity: 8
-  climbSpeed: 3
   turnDelay: 0.8
   erraticInterval: 0.6
   preferredRange: 6
@@ -34,11 +34,5 @@ MonoBehaviour:
   acidDamage: 8
   acidDuration: 3
   acidRadius: 0.9
-  screamRadius: 9
-  screamCooldown: 6
-  summonCount: 2
-  regenPerSecond: 6
-  regenRadius: 3.5
-  offspringCount: 3
   shieldBlockAngle: 90
   alertRadius: 6

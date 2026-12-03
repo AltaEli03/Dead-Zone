@@ -1,4 +1,5 @@
 using DeadZone.Core;
+using DeadZone.Data;
 using UnityEngine;
 
 namespace DeadZone.Enemies
@@ -8,6 +9,8 @@ namespace DeadZone.Enemies
     {
         [SerializeField] LayerMask hitMask;
         [SerializeField] float lifetime = 4f;
+        [Tooltip("Turn the sprite to point where it flies (for long blobs with a tail).")]
+        [SerializeField] bool faceVelocity;
 
         Rigidbody2D body;
         float damage;
@@ -15,6 +18,23 @@ namespace DeadZone.Enemies
         float poolDuration;
         float poolDamage;
         float poolRadius;
+
+        // Throws an acid blob from origin in an arc that lands on destination, with the type's acid settings.
+        // Used by the spitter and the mutant.
+        public static void Launch(EnemyAcidProjectile prefab, AcidPool poolPrefab, Vector2 origin,
+            Vector2 destination, EnemyData data)
+        {
+            Vector2 delta = destination - origin;
+            float gravity = Mathf.Abs(Physics2D.gravity.y) * data.projectileGravity;
+            float time = Mathf.Clamp(Mathf.Abs(delta.x) / Mathf.Max(data.projectileSpeed, 0.1f), 0.45f, 1.2f);
+            Vector2 velocity = new Vector2(
+                delta.x / time,
+                (delta.y + 0.5f * gravity * time * time) / time);
+
+            EnemyAcidProjectile projectile = Instantiate(prefab, origin, Quaternion.identity);
+            projectile.Initialize(velocity, data.projectileGravity, data.attackDamage, poolPrefab,
+                data.acidDuration, data.acidDamage, data.acidRadius);
+        }
 
         void Awake()
         {
@@ -31,12 +51,20 @@ namespace DeadZone.Enemies
             poolDuration = duration;
             poolDamage = poolDps;
             poolRadius = radius;
+            FaceVelocity();
         }
 
         void Update()
         {
             lifetime -= Time.deltaTime;
             if (lifetime <= 0f) Destroy(gameObject);
+            FaceVelocity();
+        }
+
+        void FaceVelocity()
+        {
+            if (faceVelocity && body.linearVelocity.sqrMagnitude > 0.01f)
+                transform.right = body.linearVelocity;
         }
 
         void OnTriggerEnter2D(Collider2D other)

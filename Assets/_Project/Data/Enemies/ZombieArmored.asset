@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyData
   label: Blindado
   kind: 5
+  animations: {fileID: 11400000, guid: efb78a5fffba14f19decdc7dbca38adf, type: 2}
   maxHealth: 200
   moveSpeed: 1.2
   attackDamage: 15
@@ -25,7 +26,6 @@ MonoBehaviour:
   activationRange: 5
   ambushRange: 6
   jumpVelocity: 8
-  climbSpeed: 3
   turnDelay: 0.9
   erraticInterval: 0.6
   preferredRange: 6
@@ -34,11 +34,5 @@ MonoBehaviour:
   acidDamage: 8
   acidDuration: 3
   acidRadius: 0.9
-  screamRadius: 9
-  screamCooldown: 6
-  summonCount: 2
-  regenPerSecond: 6
-  regenRadius: 3.5
-  offspringCount: 3
   shieldBlockAngle: 90
   alertRadius: 6

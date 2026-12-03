@@ -14,31 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyData
   label: Mutado
   kind: 7
+  animations: {fileID: 11400000, guid: def29cd659da7a6e7311c2c2503c0593, type: 2}
   maxHealth: 350
   moveSpeed: 2
   attackDamage: 18
-  attackRange: 1.3
+  attackRange: 2
   attackCooldown: 1
   headshotMultiplier: 2
   knockbackForce: 6
   knockbackUp: 2
-  activationRange: 8
+  activationRange: 10
   ambushRange: 6
   jumpVelocity: 8
-  climbSpeed: 3
   turnDelay: 0.8
   erraticInterval: 0.5
   preferredRange: 6
-  projectileSpeed: 9
+  projectileSpeed: 10
   projectileGravity: 3
-  acidDamage: 8
-  acidDuration: 3
-  acidRadius: 0.9
-  screamRadius: 9
-  screamCooldown: 6
-  summonCount: 2
-  regenPerSecond: 6
-  regenRadius: 3.5
-  offspringCount: 3
+  acidDamage: 10
+  acidDuration: 3.5
+  acidRadius: 1.2
   shieldBlockAngle: 90
   alertRadius: 6
+  spitCooldown: 3.5
+  spitRange: 9
+  spitWindup: 0.3

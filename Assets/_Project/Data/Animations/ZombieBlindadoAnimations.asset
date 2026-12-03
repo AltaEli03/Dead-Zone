@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea90e05da2878b385466a9063feadc5, type: 3}
+  m_Name: ZombieBlindadoAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyAnimationSet
+  idle: []
+  idleFps: 4
+  walk:
+  - {fileID: 21300000, guid: 049f37b0d55fd085cd3b6e36a6328cb6, type: 3}
+  - {fileID: 21300000, guid: aff166d912b1ddec356b5d2565c41fc2, type: 3}
+  - {fileID: 21300000, guid: 561a6ed9f091e53896b1a6b140f4bd5a, type: 3}
+  - {fileID: 21300000, guid: 9b2b297a40bce0c1a35cbd64856256ee, type: 3}
+  walkFps: 6
+  attack:
+  - {fileID: 21300000, guid: 7b9d20e8fcc9601f7ed857f9425eef47, type: 3}
+  - {fileID: 21300000, guid: 68494e504d98ce8d2535e9ccbf5181c8, type: 3}
+  - {fileID: 21300000, guid: 85c500332cc30d2866b048b2a5302cc2, type: 3}
+  attackFps: 10
+  special: []
+  specialFps: 10
+  hurt:
+  - {fileID: 21300000, guid: c3b8989f33a9918f806ecd5121defcb5, type: 3}
+  death:
+  - {fileID: 21300000, guid: 7a14cd3befc309f2d386d8321869a3ea, type: 3}
+  - {fileID: 21300000, guid: 419e38f563b52b2adf2812754e5f85a1, type: 3}
+  onceFps: 10
+  corpseTime: 1

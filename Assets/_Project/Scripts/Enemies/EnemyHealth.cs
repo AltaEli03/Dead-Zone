@@ -17,6 +17,7 @@ namespace DeadZone.Enemies
         float currentHealth;
         bool isDead;
         Coroutine burnRoutine;
+        Rigidbody2D body;
 
         public event Action<EnemyHealth> Died;
 
@@ -69,6 +70,7 @@ namespace DeadZone.Enemies
         {
             if (colliders == null || colliders.Length == 0)
                 colliders = GetComponentsInChildren<Collider2D>(true);
+            body = GetComponent<Rigidbody2D>();
         }
 
         void Start()
@@ -91,6 +93,7 @@ namespace DeadZone.Enemies
             currentHealth = data.maxHealth;
             isDead = false;
             SpawnPosition = transform.position;
+            if (body != null) body.simulated = true;
 
             foreach (Collider2D collider2D in colliders) collider2D.enabled = true;
             foreach (DamageZone zone in GetComponentsInChildren<DamageZone>(true))
@@ -130,6 +133,33 @@ namespace DeadZone.Enemies
 
             Died?.Invoke(this);
             foreach (Collider2D collider2D in colliders) collider2D.enabled = false;
+
+            // with a death animation the body stays on the ground for a moment before going back to the pool
+            EnemySpriteAnimator animator = GetComponent<EnemySpriteAnimator>();
+            float corpse = animator != null ? animator.DeathDuration : 0f;
+            if (corpse > 0f)
+            {
+                if (body != null)
+                {
+                    body.linearVelocity = Vector2.zero;
+                    body.simulated = false;
+                }
+                StartCoroutine(ReleaseAfter(corpse));
+                return;
+            }
+
+            Release();
+        }
+
+        IEnumerator ReleaseAfter(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            Release();
+        }
+
+        void Release()
+        {
+            if (body != null) body.simulated = true;
             if (spawner != null) spawner.OnZombieDied(this);
             else gameObject.SetActive(false);
         }

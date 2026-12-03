@@ -50,6 +50,7 @@ namespace DeadZone.Enemies
 
             body.linearVelocity = new Vector2(body.linearVelocity.x, data.jumpVelocity);
             nextJumpTime = Time.time + 0.8f;
+            RaiseSpecial();
         }
     }
 }

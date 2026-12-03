@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyData
   label: Escupidor
   kind: 3
+  animations: {fileID: 11400000, guid: 6c91d4cea53d4bdcf9e6594636813f33, type: 2}
   maxHealth: 60
   moveSpeed: 1.4
   attackDamage: 8
@@ -25,7 +26,6 @@ MonoBehaviour:
   activationRange: 10
   ambushRange: 6
   jumpVelocity: 8
-  climbSpeed: 3
   turnDelay: 0.8
   erraticInterval: 0.6
   preferredRange: 6
@@ -34,11 +34,5 @@ MonoBehaviour:
   acidDamage: 8
   acidDuration: 3
   acidRadius: 0.9
-  screamRadius: 9
-  screamCooldown: 6
-  summonCount: 2
-  regenPerSecond: 6
-  regenRadius: 3.5
-  offspringCount: 3
   shieldBlockAngle: 90
   alertRadius: 6
