@@ -14,12 +14,14 @@ namespace DeadZone.Player
         string damageLabel = string.Empty;
         string speedLabel = string.Empty;
         string fireRateLabel = string.Empty;
+        int damageSecondsShown = -1;
+        int speedSecondsShown = -1;
+        int fireRateSecondsShown = -1;
 
         public float DamageMultiplier => Time.time < damageUntil ? damageMultiplier : 1f;
         public float SpeedMultiplier => Time.time < speedUntil ? speedMultiplier : 1f;
         public float FireRateMultiplier => Time.time < fireRateUntil ? fireRateMultiplier : 1f;
         public string ActiveText { get; private set; } = string.Empty;
-        public float ActiveTime { get; private set; }
 
         public void Apply(PowerUpData data)
         {
@@ -44,6 +46,7 @@ namespace DeadZone.Player
                     break;
             }
 
+            damageSecondsShown = speedSecondsShown = fireRateSecondsShown = -1;
             UpdateText();
         }
 
@@ -54,32 +57,21 @@ namespace DeadZone.Player
 
         void UpdateText()
         {
+            int damageSeconds = Time.time < damageUntil ? Mathf.CeilToInt(damageUntil - Time.time) : 0;
+            int speedSeconds = Time.time < speedUntil ? Mathf.CeilToInt(speedUntil - Time.time) : 0;
+            int fireRateSeconds = Time.time < fireRateUntil ? Mathf.CeilToInt(fireRateUntil - Time.time) : 0;
+            if (damageSeconds == damageSecondsShown && speedSeconds == speedSecondsShown && fireRateSeconds == fireRateSecondsShown) return;
+
+            damageSecondsShown = damageSeconds;
+            speedSecondsShown = speedSeconds;
+            fireRateSecondsShown = fireRateSeconds;
+
             string text = string.Empty;
-            float remaining = 0f;
-
-            if (Time.time < damageUntil)
-            {
-                float time = damageUntil - Time.time;
-                text += damageLabel + " " + Mathf.CeilToInt(time) + "s  ";
-                remaining = Mathf.Max(remaining, time);
-            }
-
-            if (Time.time < speedUntil)
-            {
-                float time = speedUntil - Time.time;
-                text += speedLabel + " " + Mathf.CeilToInt(time) + "s  ";
-                remaining = Mathf.Max(remaining, time);
-            }
-
-            if (Time.time < fireRateUntil)
-            {
-                float time = fireRateUntil - Time.time;
-                text += fireRateLabel + " " + Mathf.CeilToInt(time) + "s  ";
-                remaining = Mathf.Max(remaining, time);
-            }
+            if (damageSeconds > 0) text += damageLabel + " " + damageSeconds + "s  ";
+            if (speedSeconds > 0) text += speedLabel + " " + speedSeconds + "s  ";
+            if (fireRateSeconds > 0) text += fireRateLabel + " " + fireRateSeconds + "s  ";
 
             ActiveText = text.TrimEnd();
-            ActiveTime = remaining;
         }
     }
 }

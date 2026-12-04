@@ -11,7 +11,7 @@ namespace DeadZone.Level
         void OnTriggerEnter2D(Collider2D other)
         {
             PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
-            if (health == null) return;
+            if (health == null || health.IsDead || health.CurrentHealth >= health.MaxHealth) return;
 
             health.Heal(healAmount);
             gameObject.SetActive(false);

@@ -11,7 +11,6 @@ namespace DeadZone.Data
     [CreateAssetMenu(fileName = "ThrowableData", menuName = "Dead Zone/Throwable Data")]
     public sealed class ThrowableData : ScriptableObject
     {
-        public string label = "Granada";
         public ThrowableKind kind = ThrowableKind.Grenade;
         public float damage = 80f;
         public float radius = 2.5f;

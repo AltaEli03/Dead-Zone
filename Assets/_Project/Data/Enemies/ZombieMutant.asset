@@ -12,12 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a06c46fdc86c09f4ebc6ed725cc25abe, type: 3}
   m_Name: ZombieMutant
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyData
-  label: Mutado
-  kind: 7
   animations: {fileID: 11400000, guid: def29cd659da7a6e7311c2c2503c0593, type: 2}
-  maxHealth: 350
+  maxHealth: 150
   moveSpeed: 2
-  attackDamage: 18
+  attackDamage: 10
   attackRange: 2
   attackCooldown: 1
   headshotMultiplier: 2
@@ -31,7 +29,7 @@ MonoBehaviour:
   preferredRange: 6
   projectileSpeed: 10
   projectileGravity: 3
-  acidDamage: 10
+  acidDamage: 12
   acidDuration: 3.5
   acidRadius: 1.2
   shieldBlockAngle: 90

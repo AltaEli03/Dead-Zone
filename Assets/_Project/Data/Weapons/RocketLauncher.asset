@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.WeaponData
   weaponName: Lanzacohetes
   heldSprite: {fileID: 21300000, guid: ad8f069acacf0cb4e9f8482441d47844, type: 3}
-  damage: 100
+  damage: 150
   automatic: 0
   shotsPerSecond: 0.7
   spreadDegrees: 0

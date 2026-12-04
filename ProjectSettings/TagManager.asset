@@ -41,5 +41,26 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 1
+    locked: 0
+  - name: Ground
+    uniqueID: 2
+    locked: 0
+  - name: Decor
+    uniqueID: 3
+    locked: 0
+  - name: Characters
+    uniqueID: 4
+    locked: 0
+  - name: Enemies
+    uniqueID: 5
+    locked: 0
+  - name: Effects
+    uniqueID: 6
+    locked: 0
+  - name: UI
+    uniqueID: 7
+    locked: 0
   m_RenderingLayers:
   - Default

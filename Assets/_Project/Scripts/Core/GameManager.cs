@@ -67,7 +67,12 @@ namespace DeadZone.Core
             bool restart = (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 || (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
 
-            if (restart) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            if (restart)
+            {
+                Time.timeScale = 1f;
+                AudioListener.pause = false;
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
         }
     }
 }

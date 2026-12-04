@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using DeadZone.Combat;
 using DeadZone.Core;
@@ -19,12 +18,12 @@ namespace DeadZone.Enemies
         Coroutine burnRoutine;
         Rigidbody2D body;
 
-        public event Action<EnemyHealth> Died;
-
         public static int ActiveCount { get; private set; }
         public EnemyData Data => data;
         public bool IsDead => isDead;
         public float CurrentHealth => currentHealth;
+        public float MaxHealth => data != null ? data.maxHealth : 0f;
+        public float HealthRatio => MaxHealth > 0f ? Mathf.Clamp01(currentHealth / MaxHealth) : 0f;
         public Vector3 SpawnPosition { get; private set; }
 
         void OnEnable()
@@ -39,6 +38,15 @@ namespace DeadZone.Enemies
             {
                 StopCoroutine(burnRoutine);
                 burnRoutine = null;
+            }
+
+            // A spawned zombie removed by anything other than Die() must still free its
+            // spawner slot, or the spawner would stop spawning forever.
+            if (spawner != null && !isDead)
+            {
+                ZombieSpawner owner = spawner;
+                spawner = null;
+                if (owner != null) owner.OnZombieDied(this);
             }
         }
 
@@ -100,6 +108,14 @@ namespace DeadZone.Enemies
                 zone.SetMultiplier(data.headshotMultiplier);
         }
 
+        public void Relocate(Vector3 position)
+        {
+            if (isDead) return;
+            transform.position = position;
+            SpawnPosition = position;
+            if (body != null) body.linearVelocity = Vector2.zero;
+        }
+
         public void Heal(float amount)
         {
             if (isDead || data == null || amount <= 0f) return;
@@ -131,7 +147,6 @@ namespace DeadZone.Enemies
             currentHealth = 0f;
             AudioManager.PlaySfx(AudioManager.Sfx.Zombie);
 
-            Died?.Invoke(this);
             foreach (Collider2D collider2D in colliders) collider2D.enabled = false;
 
             // with a death animation the body stays on the ground for a moment before going back to the pool

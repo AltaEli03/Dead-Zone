@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70d08286ad7039b4880a62a5f03cf807, type: 3}
   m_Name: Grenade
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.ThrowableData
-  label: Granada
   kind: 0
   damage: 80
   radius: 2.5

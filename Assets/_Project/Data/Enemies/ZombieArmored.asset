@@ -12,12 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a06c46fdc86c09f4ebc6ed725cc25abe, type: 3}
   m_Name: ZombieArmored
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyData
-  label: Blindado
-  kind: 5
   animations: {fileID: 11400000, guid: efb78a5fffba14f19decdc7dbca38adf, type: 2}
-  maxHealth: 200
+  maxHealth: 180
   moveSpeed: 1.2
-  attackDamage: 15
+  attackDamage: 12
   attackRange: 1.2
   attackCooldown: 1.2
   headshotMultiplier: 2
@@ -36,3 +34,6 @@ MonoBehaviour:
   acidRadius: 0.9
   shieldBlockAngle: 90
   alertRadius: 6
+  spitCooldown: 3.5
+  spitRange: 9
+  spitWindup: 0.3

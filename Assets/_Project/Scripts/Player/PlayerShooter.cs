@@ -10,6 +10,7 @@ namespace DeadZone.Player
     {
         [SerializeField] PlayerInputReader input;
         [SerializeField] WeaponData weapon;
+        [SerializeField] WeaponData fallbackWeapon;
         [SerializeField] float ammoMultiplier = 1f;
         [SerializeField] SpriteRenderer heldWeaponRenderer;
         [SerializeField] Transform muzzle;
@@ -78,6 +79,21 @@ namespace DeadZone.Player
             ApplyWeaponVisual(newWeapon);
         }
 
+        void EquipFallback()
+        {
+            // Return to the infinite starting weapon when possible; otherwise use the pistol.
+            // Never refill a finite starting weapon that just ran out.
+            WeaponData target = startingWeapon != null && startingWeapon.infiniteAmmo ? startingWeapon : fallbackWeapon;
+            if (target == null || target == weapon) return;
+
+            weapon = target;
+            SetAmmoFor(target);
+            nextShotTime = 0f;
+            fireHeldOnEquip = input != null && input.FireHeld;
+            if (pool != null) pool.Configure(target.projectilePrefab);
+            ApplyWeaponVisual(target);
+        }
+
         void ApplyWeaponVisual(WeaponData data)
         {
             if (heldWeaponRenderer == null || data == null || data.heldSprite == null) return;
@@ -113,7 +129,7 @@ namespace DeadZone.Player
 
             if (!weapon.infiniteAmmo && currentAmmo <= 0)
             {
-                Equip(startingWeapon);
+                EquipFallback();
                 return;
             }
 
@@ -135,7 +151,7 @@ namespace DeadZone.Player
             if (!weapon.infiniteAmmo)
             {
                 currentAmmo--;
-                if (currentAmmo <= 0) Equip(startingWeapon);
+                if (currentAmmo <= 0) EquipFallback();
             }
         }
     }

@@ -75,7 +75,7 @@ namespace DeadZone.Player
             while (true)
             {
                 yield return new WaitForSeconds(data.healInterval);
-                if (health == null || health.IsDead) continue;
+                if (health == null || health.IsDead || health.CurrentHealth >= health.MaxHealth) continue;
                 health.Heal(data.healAmount);
                 AbilityUsed?.Invoke();
             }
@@ -143,7 +143,8 @@ namespace DeadZone.Player
 
             shieldVisual = shield.AddComponent<SpriteRenderer>();
             shieldVisual.sprite = Resources.Load<Sprite>("Characters/Shield");
-            shieldVisual.sortingOrder = 22;
+            shieldVisual.sortingLayerName = "Characters";
+            shieldVisual.sortingOrder = 10;
             shieldVisual.enabled = false;
         }
     }

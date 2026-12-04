@@ -55,8 +55,9 @@ namespace DeadZone.Enemies
 
         void Fire(EnemyData data)
         {
+            Vector3 mouth = firePoint != null ? firePoint.localPosition : new Vector3(0.45f, 0.6f, 0f);
             Vector2 origin = firePoint != null
-                ? (Vector2)firePoint.position
+                ? transform.TransformPoint(new Vector3(Mathf.Abs(mouth.x) * facing, mouth.y, 0f))
                 : (Vector2)transform.position + Vector2.up * 0.6f;
             Vector2 destination = (Vector2)target.position + Vector2.up * 0.4f;
             EnemyAcidProjectile.Launch(projectilePrefab, poolPrefab, origin, destination, data);

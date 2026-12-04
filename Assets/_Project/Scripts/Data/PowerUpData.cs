@@ -16,6 +16,5 @@ namespace DeadZone.Data
         public float multiplier = 1.5f;
         public float duration = 10f;
         public string label = "DAÑO";
-        public Color color = Color.white;
     }
 }

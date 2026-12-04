@@ -16,4 +16,3 @@ MonoBehaviour:
   multiplier: 1.5
   duration: 10
   label: CADENCIA
-  color: {r: 0.95, g: 0.85, b: 0.3, a: 1}

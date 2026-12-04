@@ -16,7 +16,7 @@ namespace DeadZone.UI
             AudioListener.pause = false;
             PlayerSelection.Selected = null;
             if (message != null)
-                message.text = "Has destruido el núcleo de investigación.\n\nPulsa R o Start para volver al inicio";
+                message.text = "Has derrotado al jefe mutante.\n\nPulsa R o Start para volver al inicio";
         }
 
         void Update()

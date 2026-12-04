@@ -12,10 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a06c46fdc86c09f4ebc6ed725cc25abe, type: 3}
   m_Name: ZombieSpitter
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.EnemyData
-  label: Escupidor
-  kind: 3
   animations: {fileID: 11400000, guid: 6c91d4cea53d4bdcf9e6594636813f33, type: 2}
-  maxHealth: 60
+  maxHealth: 80
   moveSpeed: 1.4
   attackDamage: 8
   attackRange: 1
@@ -36,3 +34,6 @@ MonoBehaviour:
   acidRadius: 0.9
   shieldBlockAngle: 90
   alertRadius: 6
+  spitCooldown: 3.5
+  spitRange: 9
+  spitWindup: 0.3

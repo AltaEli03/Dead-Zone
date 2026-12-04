@@ -2,22 +2,9 @@ using UnityEngine;
 
 namespace DeadZone.Data
 {
-    // The numbers stay fixed: the EnemyData assets store the kind as a number.
-    public enum EnemyKind
-    {
-        Common = 0,
-        Runner = 1,
-        Spitter = 3,
-        Armored = 5,
-        Mutant = 7
-    }
-
     [CreateAssetMenu(fileName = "EnemyData", menuName = "Dead Zone/Enemy Data")]
     public sealed class EnemyData : ScriptableObject
     {
-        public string label = "Zombi común";
-        public EnemyKind kind = EnemyKind.Common;
-
         [Tooltip("Optional body animations. Empty = the prefab's single sprite.")]
         public EnemyAnimationSet animations;
 

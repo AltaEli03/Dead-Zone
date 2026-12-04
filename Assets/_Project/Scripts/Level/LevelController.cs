@@ -23,7 +23,9 @@ namespace DeadZone.Level
         [SerializeField] string objectiveCompleteText = "Llega a la salida";
         [SerializeField] bool requiresShotgun = true;
         [SerializeField] bool requiresObjective;
-        [SerializeField] CoreBoss coreBoss;
+        [SerializeField] ZombieSpawner spawner;
+        [SerializeField] EnemyHealth boss;
+        [SerializeField] bool completeOnBossDeath;
         [SerializeField] string nextSceneName;
         [SerializeField] float nextSceneDelay = 2.5f;
 
@@ -38,6 +40,12 @@ namespace DeadZone.Level
         public bool HasShotgun { get; private set; }
         public bool ObjectiveComplete { get; private set; }
         public string CompletionMessage { get; private set; } = string.Empty;
+        public EnemyHealth Boss => boss;
+        public int RemainingZombies => Mathf.Max(0, EnemyHealth.ActiveCount + (spawner != null ? spawner.PendingSpawns : 0));
+        public bool CanExit => RemainingZombies == 0
+            && (!requiresShotgun || HasShotgun)
+            && (!requiresObjective || ObjectiveComplete)
+            && (boss == null || boss.IsDead);
 
         void Start()
         {
@@ -48,7 +56,8 @@ namespace DeadZone.Level
 
         void Update()
         {
-            if (!LevelComplete && coreBoss != null && coreBoss.IsDead) CompleteLevel();
+            if (!LevelComplete && completeOnBossDeath && boss != null && boss.IsDead && RemainingZombies == 0)
+                CompleteLevel();
 
             if (ShowTutorial)
             {
@@ -90,14 +99,21 @@ namespace DeadZone.Level
             SetStatus(message);
         }
 
-        public void NotifyCoreDestroyed()
-        {
-            CompleteLevel();
-        }
-
         public void TryCompleteLevel()
         {
             if (LevelComplete) return;
+
+            if (RemainingZombies > 0)
+            {
+                SetStatus("Elimina a todos los zombies: " + RemainingZombies);
+                return;
+            }
+
+            if (boss != null && !boss.IsDead)
+            {
+                SetStatus("Derrota al jefe");
+                return;
+            }
 
             if (requiresShotgun && !HasShotgun)
             {
@@ -111,12 +127,6 @@ namespace DeadZone.Level
                 return;
             }
 
-            if (coreBoss != null && !coreBoss.IsDead)
-            {
-                SetStatus("Destruye el núcleo");
-                return;
-            }
-
             CompleteLevel();
         }
 
@@ -125,7 +135,7 @@ namespace DeadZone.Level
             if (LevelComplete) return;
 
             LevelComplete = true;
-            CompletionMessage = coreBoss != null ? "CAMPAÑA COMPLETADA" : levelName + " completado";
+            CompletionMessage = boss != null ? "CAMPAÑA COMPLETADA" : levelName + " completado";
             SetStatus(CompletionMessage);
 
             if (!string.IsNullOrEmpty(nextSceneName)) StartCoroutine(LoadNextScene());
@@ -146,10 +156,15 @@ namespace DeadZone.Level
                 return;
             }
 
-            if (coreBoss != null)
+            if (boss != null && !boss.IsDead)
             {
-                ObjectiveText = "NÚCLEO " + Mathf.CeilToInt(coreBoss.CurrentHealth) + "/" + Mathf.CeilToInt(coreBoss.MaxHealth)
-                    + (coreBoss.IsOpen ? " · VULNERABLE" : " · PROTEGIDO");
+                ObjectiveText = objectiveText;
+                return;
+            }
+
+            if (RemainingZombies > 0)
+            {
+                ObjectiveText = "Elimina a todos los zombies";
                 return;
             }
 

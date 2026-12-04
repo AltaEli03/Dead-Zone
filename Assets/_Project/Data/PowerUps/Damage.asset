@@ -16,4 +16,3 @@ MonoBehaviour:
   multiplier: 1.5
   duration: 10
   label: "DA\xD1O"
-  color: {r: 1, g: 0.45, b: 0.25, a: 1}

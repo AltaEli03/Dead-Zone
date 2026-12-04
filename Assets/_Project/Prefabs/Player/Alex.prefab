@@ -237,6 +237,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Player.PlayerShooter
   input: {fileID: 9099754389497259664}
   weapon: {fileID: 11400000, guid: 316baf67e7d0e3742ae52ec0204c8b0c, type: 2}
+  fallbackWeapon: {fileID: 11400000, guid: 316baf67e7d0e3742ae52ec0204c8b0c, type: 2}
+  ammoMultiplier: 1
   heldWeaponRenderer: {fileID: 3289773725788415627}
   muzzle: {fileID: 6179061920384956505}
   pool: {fileID: 8239363026362973716}
@@ -256,6 +258,7 @@ MonoBehaviour:
   motor: {fileID: 742703671584243768}
   aim: {fileID: 6794644793019776399}
   shooter: {fileID: 8124211891287578628}
+  passThroughEnemies: 0
 --- !u!114 &6372486795074066838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,9 +455,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 20
+  m_SortingLayerID: 4
+  m_SortingLayer: 4
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 2625df186212f204583b1b1670ab5385, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -607,9 +610,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 21
+  m_SortingLayerID: 4
+  m_SortingLayer: 4
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1607de0767d419e48996feba3ea83e54, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

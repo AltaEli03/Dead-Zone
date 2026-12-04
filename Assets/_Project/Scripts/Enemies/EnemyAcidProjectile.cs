@@ -18,6 +18,7 @@ namespace DeadZone.Enemies
         float poolDuration;
         float poolDamage;
         float poolRadius;
+        bool spent;
 
         // Throws an acid blob from origin in an arc that lands on destination, with the type's acid settings.
         // Used by the spitter and the mutant.
@@ -51,6 +52,7 @@ namespace DeadZone.Enemies
             poolDuration = duration;
             poolDamage = poolDps;
             poolRadius = radius;
+            spent = false;
             FaceVelocity();
         }
 
@@ -69,7 +71,9 @@ namespace DeadZone.Enemies
 
         void OnTriggerEnter2D(Collider2D other)
         {
+            if (spent) return;
             if ((hitMask.value & (1 << other.gameObject.layer)) == 0) return;
+            spent = true;
 
             IDamageable damageable = other.GetComponentInParent<IDamageable>();
             if (damageable != null) damageable.TakeDamage(new DamageInfo(damage, transform.position, true));

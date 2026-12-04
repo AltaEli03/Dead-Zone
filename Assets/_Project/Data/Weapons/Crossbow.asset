@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.WeaponData
   weaponName: Ballesta
   heldSprite: {fileID: 21300000, guid: 44badd039cf331847b2134257e6bf94a, type: 3}
-  damage: 18
+  damage: 25
   automatic: 0
   shotsPerSecond: 1.5
   spreadDegrees: 0.5

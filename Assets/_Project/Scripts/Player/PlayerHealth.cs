@@ -16,6 +16,7 @@ namespace DeadZone.Player
         SpriteRenderer[] renderers;
         Color[] baseColors;
         Coroutine flickerRoutine;
+        PlayerThrower thrower;
         float invulnerableUntil;
         bool isDead;
         bool isGameOver;
@@ -35,6 +36,7 @@ namespace DeadZone.Player
             renderers = GetComponentsInChildren<SpriteRenderer>(true);
             baseColors = new Color[renderers.Length];
             for (int i = 0; i < renderers.Length; i++) baseColors[i] = renderers[i].color;
+            thrower = GetComponent<PlayerThrower>();
             enemyLayer = LayerMask.NameToLayer("Enemy");
             if (enemyLayer >= 0) Physics2D.IgnoreLayerCollision(gameObject.layer, enemyLayer, passThroughEnemies);
         }
@@ -75,7 +77,7 @@ namespace DeadZone.Player
 
         public void Heal(float amount)
         {
-            if (isDead || amount <= 0f) return;
+            if (isDead || amount <= 0f || CurrentHealth >= config.maxHealth) return;
             CurrentHealth = Mathf.Min(config.maxHealth, CurrentHealth + amount);
             AudioManager.PlaySfx(AudioManager.Sfx.Heal);
         }
@@ -148,6 +150,7 @@ namespace DeadZone.Player
             motor.enabled = enabled;
             aim.enabled = enabled;
             shooter.enabled = enabled;
+            if (thrower != null) thrower.enabled = enabled;
         }
 
         void SetVisualsVisible(bool visible)

@@ -18,14 +18,16 @@ namespace DeadZone.Combat
         float startTime;
         float endTime;
         float nextTick;
+        float direction = 1f;
 
-        public void Configure(float newDuration, float damagePerSecondValue, float newLength, float newHeight, float newSpreadDuration)
+        public void Configure(float newDuration, float damagePerSecondValue, float newLength, float newHeight, float newSpreadDuration, float newDirection)
         {
             duration = newDuration;
             damagePerSecond = damagePerSecondValue;
             length = newLength;
             height = newHeight;
             spreadDuration = newSpreadDuration;
+            direction = newDirection < 0f ? -1f : 1f;
         }
 
         void Awake()
@@ -57,7 +59,7 @@ namespace DeadZone.Combat
             if (Time.time < nextTick) return;
 
             nextTick = Time.time + 0.5f;
-            Vector2 center = new Vector2(origin.x + currentLength * 0.5f, origin.y);
+            Vector2 center = new Vector2(origin.x + direction * currentLength * 0.5f, origin.y);
             Collider2D[] hits = Physics2D.OverlapBoxAll(center, new Vector2(currentLength, height), 0f, damageMask);
             HashSet<IDamageable> damaged = new HashSet<IDamageable>();
 
@@ -73,13 +75,13 @@ namespace DeadZone.Combat
 
         void ApplyShape(float currentLength)
         {
-            transform.position = new Vector3(origin.x + currentLength * 0.5f, origin.y, origin.z);
+            transform.position = new Vector3(origin.x + direction * currentLength * 0.5f, origin.y, origin.z);
 
             Vector2 spriteSize = visual != null && visual.sprite != null
                 ? (Vector2)visual.sprite.bounds.size
                 : Vector2.one;
             transform.localScale = new Vector3(
-                currentLength / Mathf.Max(spriteSize.x, 0.01f),
+                direction * currentLength / Mathf.Max(spriteSize.x, 0.01f),
                 height / Mathf.Max(spriteSize.y, 0.01f),
                 1f);
         }

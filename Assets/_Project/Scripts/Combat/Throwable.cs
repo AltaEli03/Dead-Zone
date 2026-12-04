@@ -17,6 +17,7 @@ namespace DeadZone.Combat
         float fuse;
         bool exploded;
         int groundLayer;
+        float throwDirection = 1f;
 
         public ThrowableData Data => data;
 
@@ -30,6 +31,7 @@ namespace DeadZone.Combat
         {
             body.linearVelocity = velocity;
             fuse = data != null ? data.fuseTime : 1.2f;
+            throwDirection = velocity.x < 0f ? -1f : 1f;
         }
 
         public void IgnoreCollisionWith(Collider2D other)
@@ -77,7 +79,7 @@ namespace DeadZone.Combat
             else if (data != null && data.kind == ThrowableKind.Molotov && fireZonePrefab != null)
             {
                 FireZone fire = Instantiate(fireZonePrefab, transform.position, Quaternion.identity);
-                fire.Configure(data.fireDuration, data.fireDamagePerSecond, data.fireLength, data.fireHeight, data.fireSpreadDuration);
+                fire.Configure(data.fireDuration, data.fireDamagePerSecond, data.fireLength, data.fireHeight, data.fireSpreadDuration, throwDirection);
                 if (explosionEffect != null) Instantiate(explosionEffect, transform.position, Quaternion.identity);
             }
 

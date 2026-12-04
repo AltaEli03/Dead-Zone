@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.WeaponData
   weaponName: Escopeta
   heldSprite: {fileID: 21300000, guid: f189fd2ab7bcdee48aa630b51a3b0fda, type: 3}
-  damage: 8
+  damage: 10
   automatic: 0
   shotsPerSecond: 1.2
   spreadDegrees: 10

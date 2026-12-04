@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a06c46fdc86c09f4ebc6ed725cc25abe, type: 3}
+  m_Name: ZombieBoss
+  m_EditorClassIdentifier: DeadZone.Runtime::DeadZone.Data.EnemyData
+  animations: {fileID: 11400000, guid: def29cd659da7a6e7311c2c2503c0593, type: 2}
+  maxHealth: 3000
+  moveSpeed: 1.8
+  attackDamage: 30
+  attackRange: 2.4
+  attackCooldown: 1.2
+  headshotMultiplier: 1.5
+  knockbackForce: 8
+  knockbackUp: 2.5
+  activationRange: 16
+  ambushRange: 6
+  jumpVelocity: 8
+  turnDelay: 0.8
+  erraticInterval: 0.5
+  preferredRange: 6
+  projectileSpeed: 10
+  projectileGravity: 3
+  acidDamage: 15
+  acidDuration: 3.5
+  acidRadius: 1.4
+  shieldBlockAngle: 90
+  alertRadius: 8
+  spitCooldown: 3
+  spitRange: 10
+  spitWindup: 0.3

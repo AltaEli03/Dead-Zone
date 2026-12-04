@@ -13,7 +13,6 @@ namespace DeadZone.Core
             Hurt,
             Pickup,
             Heal,
-            Scream,
             Zombie,
             Core
         }
@@ -74,7 +73,6 @@ namespace DeadZone.Core
                 Resources.Load<AudioClip>("Audio/hurt"),
                 Resources.Load<AudioClip>("Audio/pickup"),
                 Resources.Load<AudioClip>("Audio/heal"),
-                Resources.Load<AudioClip>("Audio/scream"),
                 Resources.Load<AudioClip>("Audio/zombie"),
                 Resources.Load<AudioClip>("Audio/core")
             };

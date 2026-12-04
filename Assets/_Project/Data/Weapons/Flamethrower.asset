@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone.Data.WeaponData
   weaponName: Lanzallamas
   heldSprite: {fileID: 21300000, guid: 77e28d71e4d145a448c3975fa3392f20, type: 3}
-  damage: 5
+  damage: 6
   automatic: 1
   shotsPerSecond: 15
   spreadDegrees: 8
@@ -26,4 +26,4 @@ MonoBehaviour:
   projectileLifetime: 0.25
   explosionRadius: 0
   burnDuration: 2
-  burnDamagePerSecond: 5
+  burnDamagePerSecond: 8

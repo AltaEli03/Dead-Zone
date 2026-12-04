@@ -4,12 +4,13 @@ namespace DeadZone.Combat
 {
     public sealed class ExplosionEffect : MonoBehaviour
     {
-        [SerializeField] float lifetime = 0.25f;
+        [SerializeField, Range(0.05f, 0.95f)] float lifetime = 0.18f;
 
         float elapsed;
 
         void Start()
         {
+            lifetime = Mathf.Clamp(lifetime, 0.05f, 0.95f);
             Destroy(gameObject, lifetime);
         }
 
@@ -27,6 +28,12 @@ namespace DeadZone.Combat
                 color.a = 1f - t;
                 renderer.color = color;
             }
+        }
+
+        void OnDestroy()
+        {
+            foreach (ParticleSystem particles in GetComponentsInChildren<ParticleSystem>())
+                particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
     }
 }
