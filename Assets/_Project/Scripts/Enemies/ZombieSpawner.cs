@@ -16,6 +16,8 @@ namespace DeadZone.Enemies
         [SerializeField] int totalSpawns = 18;
         [Tooltip("Continuous spawns start once the player passes this x.")]
         [SerializeField] float spawnStartX;
+        [Tooltip("Flank spawns never go past this x (keep it a few units before the exit).")]
+        [SerializeField] float maxSpawnX = 290f;
         [Tooltip("Zombie types this level cycles through, in order. Empty falls back to the single prefab.")]
         [SerializeField] EnemyHealth[] variants;
         [Tooltip("Optional accessible points. Empty falls back to spawning at the player's flanks.")]
@@ -30,7 +32,6 @@ namespace DeadZone.Enemies
         [SerializeField] LayerMask groundMask;
 
         const float MinSpawnX = 2f;
-        const float MaxSpawnX = 290f;
 
         ObjectPool<EnemyHealth> pool;
         ObjectPool<EnemyHealth>[] variantPools;
@@ -213,7 +214,7 @@ namespace DeadZone.Enemies
             int step = index % 4;
             float side = (index / 4) % 2 == 0 ? 1f : -1f;
             float distance = flankDistance + step * 1.5f;
-            return new Vector3(Mathf.Clamp(player.position.x + side * distance, MinSpawnX, MaxSpawnX), 0.2f, 0f);
+            return new Vector3(Mathf.Clamp(player.position.x + side * distance, MinSpawnX, maxSpawnX), 0.2f, 0f);
         }
 
         public void OnZombieDied(EnemyHealth zombie)

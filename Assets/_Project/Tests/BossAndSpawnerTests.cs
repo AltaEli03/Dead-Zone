@@ -175,6 +175,13 @@ namespace DeadZone.Tests
             Assert.IsNotNull(boss);
             Assert.AreEqual(3000f, boss.MaxHealth, "the boss must use the high-health data");
 
+            // The sprite must be drawn over the body: if the Visual child is moved, the player
+            // shoots at an empty sprite while the real hitbox sits somewhere else.
+            var bossSprite = bossGo.GetComponentInChildren<SpriteRenderer>();
+            Assert.IsNotNull(bossSprite);
+            Assert.Less(Mathf.Abs(bossSprite.bounds.center.x - bossGo.transform.position.x), 1f,
+                "the boss sprite must sit on its hitbox");
+
             var playerHealth = Object.FindFirstObjectByType<PlayerHealth>();
             Assert.IsNotNull(playerHealth, "Level05 needs the player");
 
